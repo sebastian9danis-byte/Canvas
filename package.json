@@ -1,6 +1,6 @@
 {
   "name": "canvas-planner",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Canvas — a freeform desktop planner board",
   "main": "main.js",
   "author": "Sebastian",
@@ -8,6 +8,7 @@
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win",
+    "publish": "electron-builder --win --publish always",
     "icon": "node generate-icon.js",
     "serve-updates": "node serve-updates.js"
   },
@@ -50,8 +51,10 @@
     },
     "publish": [
       {
-        "provider": "generic",
-        "url": "http://localhost:8137/"
+        "provider": "github",
+        "owner": "sebastian9danis-byte",
+        "repo": "Canvas",
+        "releaseType": "release"
       }
     ]
   },
