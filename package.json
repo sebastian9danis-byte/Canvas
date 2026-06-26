@@ -1,14 +1,14 @@
 {
   "name": "canvas-planner",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Canvas — a freeform desktop planner board",
   "main": "main.js",
   "author": "Sebastian",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win",
-    "publish": "electron-builder --win --publish always",
+    "dist": "node clean.js && electron-builder --win",
+    "publish": "node clean.js && electron-builder --win --publish always",
     "icon": "node generate-icon.js",
     "serve-updates": "node serve-updates.js"
   },
