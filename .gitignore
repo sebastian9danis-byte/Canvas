@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output
+release/
+dist/
+
+# An installed copy of the app that ended up inside the project folder
+Canvas/
+win-unpacked/
+
+# Generated icon (regenerate with `npm run icon`)
+build/icon.ico
+build/icon.png
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,61 @@
+{
+  "name": "canvas-planner",
+  "version": "1.0.1",
+  "description": "Canvas — a freeform desktop planner board",
+  "main": "main.js",
+  "author": "Sebastian",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "icon": "node generate-icon.js",
+    "serve-updates": "node serve-updates.js"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "png-to-ico": "^3.0.1",
+    "pngjs": "^7.0.0"
+  },
+  "build": {
+    "appId": "com.sebastian.canvas",
+    "productName": "Canvas",
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "build/icon.ico"
+    ],
+    "icon": "build/icon.ico",
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Canvas"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "http://localhost:8137/"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9"
+  }
+}
